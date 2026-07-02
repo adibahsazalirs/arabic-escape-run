@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة المفعول به والمفعول لأجله - Arabic Escape Run</title>
+    <!-- Google Fonts for Amiri and Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+    <div id="game-container" class="islamic-theme">
+        <!-- HTML5 Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Screen Overlay Containers -->
+        <div id="ui-overlay">
+            
+            <!-- 1. Loading Screen -->
+            <div id="screen-loading" class="screen active">
+                <div class="geometric-container">
+                    <div class="islamic-star-emblem animate-spin-slow">
+                        <span class="emblem-text">✦</span>
+                    </div>
+                    <h1 class="title-arabic font-serif gold-text">مغامرة المفعول به والمفعول لأجله</h1>
+                    <p class="subtitle-arabic font-sans">جاري تحميل المحاكاة اللغوية...</p>
+                    <div class="progress-bar-container">
+                        <div id="loading-progress" class="progress-bar"></div>
+                    </div>
+                    <p id="loading-status" class="status-text font-mono">تهيئة البيئة الافتراضية...</p>
+                </div>
+            </div>
+
+            <!-- 2. Main Menu -->
+            <div id="screen-menu" class="screen">
+                <div class="geometric-container menu-box">
+                    <span class="badge font-sans">العَرَبيَّة RUN • المستوى التعليمي</span>
+                    <h1 class="title-arabic font-serif gold-text large">مغامرة المفعول به والمفعول لأجله</h1>
+                    <p class="tagline-arabic font-sans">لعبة جري تعليمية لترسيخ قواعد اللغة العربية والمفاعيل</p>
+                    
+                    <div class="button-group">
+                        <button id="btn-start" class="btn btn-primary font-sans">ابدأ اللعبة</button>
+                        <button id="btn-settings" class="btn btn-secondary font-sans">الإعدادات</button>
+                        <button id="btn-howtoplay" class="btn btn-secondary font-sans">طريقة اللعب</button>
+                        <button id="btn-highscores" class="btn btn-secondary font-sans">أفضل النتائج</button>
+                        <button id="btn-exit" class="btn btn-danger font-sans">خروج</button>
+                    </div>
+                    
+                    <div class="tip-box font-sans">
+                        <p>الإصدار الذكي المطور • جميع الحقوق محفوظة لبرنامج التطوير العلمي</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Pause Screen -->
+            <div id="screen-paused" class="screen">
+                <div class="geometric-container dialog-box">
+                    <div class="islamic-star-emblem small">
+                        <span class="emblem-text">✦</span>
+                    </div>
+                    <h2 class="title-arabic font-serif gold-text">إيقاف مؤقت</h2>
+                    <p class="subtitle-arabic font-sans">تم حفظ تقدم المغامرة النحوية مؤقتاً</p>
+                    
+                    <div class="button-group">
+                        <button id="btn-resume" class="btn btn-primary font-sans">استئناف</button>
+                        <button id="btn-restart-paused" class="btn btn-secondary font-sans">إعادة اللعبة</button>
+                        <button id="btn-menu-paused" class="btn btn-danger font-sans">العودة إلى القائمة الرئيسية</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Game Over Screen -->
+            <div id="screen-gameover" class="screen">
+                <div class="geometric-container dialog-box">
+                    <span class="badge-danger font-sans">انتهت اللعبة</span>
+                    <h2 class="title-arabic font-serif text-rose-500">تم الإمساك بك!</h2>
+                    <p class="subtitle-arabic font-sans">استجمع قواك النحوية وحاول مرة أخرى</p>
+                    
+                    <div class="score-display">
+                        <span class="score-label font-sans">مجموع النقاط</span>
+                        <span id="final-score" class="score-val font-mono">000000</span>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="btn-restart-over" class="btn btn-primary font-sans">إعادة المحاولة</button>
+                        <button id="btn-menu-over" class="btn btn-secondary font-sans">القائمة الرئيسية</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive HUD overlay for playing screen to trigger Pause -->
+            <div id="hud-overlay" class="hud-container-html">
+                <button id="btn-pause-hud" class="btn-hud font-sans">إيقاف مؤقت ⏸</button>
+                <div id="canvas-status-hud" class="hud-status font-sans">المستكشف يجري الآن...</div>
+            </div>
+
+            <!-- 5. Settings Modal -->
+            <div id="modal-settings" class="modal-backdrop">
+                <div class="geometric-container modal-box">
+                    <h2 class="title-arabic font-serif gold-text">إعدادات المغامرة</h2>
+                    <div class="form-group">
+                        <label class="label-arabic font-sans">اسم الباحث النحوي:</label>
+                        <input type="text" id="setting-name-input" class="input-arabic font-sans" placeholder="ادخل اسمك هنا...">
+                    </div>
+                    <div class="form-group row">
+                        <label class="label-arabic font-sans">المؤثرات الصوتية:</label>
+                        <button id="setting-sound-toggle" class="btn btn-secondary font-sans inline-btn">تشغيل</button>
+                    </div>
+                    <button id="setting-close" class="btn btn-primary font-sans">حفظ وإغلاق</button>
+                </div>
+            </div>
+
+            <!-- 6. How To Play Modal -->
+            <div id="modal-howtoplay" class="modal-backdrop">
+                <div class="geometric-container modal-box max-wide">
+                    <h2 class="title-arabic font-serif gold-text">طريقة اللعب وقواعد المفاعيل</h2>
+                    <div class="handbook-content-scroll font-sans text-right">
+                        <h3 class="section-title gold-text">🎮 أدوات التحكم:</h3>
+                        <p>• استخدام أزرار <strong>A / D</strong> أو <strong>الأسهم الجانبية</strong> للانتقال بين الممرات.</p>
+                        <p>• استخدام زر <strong>المسافة (Space)</strong> أو <strong>السهم لأعلى</strong> للقفز فوق العقبات والصخور.</p>
+                        
+                        <h3 class="section-title gold-text">🕌 القواعد النحوية المستهدفة:</h3>
+                        <p>أثناء الجري، ستعرض عليك اللعبة كلمات مختلفة وعليك توجيه اللاعب للمرور عبر البوابة الصحيحة:</p>
+                        <p><strong>١. المفعول به:</strong> هو اسم منصوب يدل على من وقع عليه فعل الفاعل. (مثال: كَرَّمَ المعلمُ <u>المتفوقَ</u>).</p>
+                        <p><strong>٢. المفعول لأجله:</strong> هو اسم منصوب يبين سبب حدوث الفعل ونسأل عنه بـ "لماذا". (مثال: نذاكرُ <u>رغبةً</u> في النجاح).</p>
+                    </div>
+                    <button id="howtoplay-close" class="btn btn-primary font-sans">فهمت القواعد</button>
+                </div>
+            </div>
+
+            <!-- 7. High Scores Modal -->
+            <div id="modal-highscores" class="modal-backdrop">
+                <div class="geometric-container modal-box">
+                    <h2 class="title-arabic font-serif gold-text">لوحة الشرف النحوية</h2>
+                    <div class="score-display">
+                        <span class="score-label font-sans">أفضل مجموع نقاط مسجل</span>
+                        <span id="best-score-html" class="score-val font-mono text-amber-400">0</span>
+                    </div>
+                    <p class="status-text font-sans text-emerald-400">تابع مغامرتك لتحقيق أرقام قياسية جديدة!</p>
+                    <button id="highscores-close" class="btn btn-primary font-sans">العودة</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Main Game Script -->
+    <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>

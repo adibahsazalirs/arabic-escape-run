@@ -1,0 +1,6 @@
+{
+  "name": "Arabic Escape Run",
+  "description": "An educational endless runner game that teaches Arabic grammar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom styles for high fidelity geometric design */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(45, 27, 15, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 119, 6, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 6, 0.6);
+}
+
+@keyframes pulse-neon {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(217, 119, 6, 0.3), inset 0 0 10px rgba(217, 119, 6, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.6), inset 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+}
+
+.animate-neon-glow {
+  animation: pulse-neon 3s infinite;
+}
+
+/* Islamic Geometric Star Border Accent */
+.islamic-border {
+  border-image: repeating-linear-gradient(45deg, #d97706 0, #fbbf24 4px, #f59e0b 8px, #78350f 12px) 10;
+}
+
+/* Islamic pattern background overlay */
+.islamic-pattern {
+  background-color: #0c0806;
+  background-image: 
+    radial-gradient(rgba(217, 119, 6, 0.15) 1px, transparent 0),
+    radial-gradient(rgba(217, 119, 6, 0.1) 2px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Calligraphic typography glow */
+.gold-glow {
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+

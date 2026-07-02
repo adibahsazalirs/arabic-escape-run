@@ -1,0 +1,507 @@
+/* style.css */
+
+/* Custom Font Definitions */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* Basic Resets & RTL Layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #0c0806; /* Deep desert obsidian */
+    color: #f1f5f9;
+    font-family: 'Cairo', 'Inter', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Islamic Theme Background Patterns */
+.islamic-theme {
+    background-color: #0c0806;
+    background-image: 
+        radial-gradient(rgba(217, 119, 6, 0.15) 1px, transparent 0),
+        radial-gradient(rgba(217, 119, 6, 0.1) 2px, transparent 0);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+}
+
+/* Game Frame Container */
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 1024px;
+    max-height: 768px;
+    aspect-ratio: 4/3;
+    border: 4px solid #78350f; /* Warm gold-brown clay border */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(245, 158, 11, 0.15);
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* Canvas Styling */
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: #070403;
+}
+
+/* Absolute Overlay for UI screens */
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Screen Layouts */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(12, 8, 6, 0.94); /* Glassmorphism desert backdrop */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Islamic Geometric container box */
+.geometric-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 36px 40px;
+    background: linear-gradient(135deg, #18100d 0%, #0c0806 100%);
+    border: 2px solid #d97706; /* Solid Gold Accent Border */
+    box-shadow: 0 0 35px rgba(245, 158, 11, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+}
+
+/* Islamic Star Emblem logo */
+.islamic-star-emblem {
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, #d97706 0%, #78350f 100%);
+    border: 2px solid #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    animation: pulse-gold 3s infinite;
+}
+
+.islamic-star-emblem.small {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+}
+
+.emblem-text {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.islamic-star-emblem.small .emblem-text {
+    font-size: 18px;
+}
+
+/* Titles and Headings in Arabic */
+.title-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
+}
+
+.title-arabic.large {
+    font-size: 34px;
+}
+
+.gold-text {
+    color: #fbbf24; /* Desert Gold */
+}
+
+.subtitle-arabic {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: #b45309; /* Deep clay orange */
+    margin-bottom: 28px;
+    font-weight: 600;
+}
+
+.tagline-arabic {
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 380px;
+}
+
+/* Badge indicators */
+.badge {
+    background-color: rgba(120, 53, 15, 0.4);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+}
+
+.badge-danger {
+    background-color: rgba(159, 18, 57, 0.3);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    color: #fb7185;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+}
+
+/* Progress loading bar */
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #1e1b18;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
+
+.status-text {
+    font-size: 11px;
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+/* Button UI Components */
+.button-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Cairo', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(217, 119, 6, 0.35);
+    border: 1px solid #fbbf24;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    color: #0c0806;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+.btn-secondary {
+    background-color: rgba(45, 27, 15, 0.6);
+    color: #fbbf24;
+    border: 1px solid rgba(217, 119, 6, 0.4);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(217, 119, 6, 0.2);
+    color: #ffffff;
+    border-color: #fbbf24;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: rgba(127, 29, 29, 0.4);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Tooltips & Info cards */
+.tip-box {
+    font-size: 10px;
+    color: #78350f;
+    border-top: 1px solid rgba(245, 158, 11, 0.15);
+    width: 100%;
+    padding-top: 14px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Score display on Game Over screen */
+.score-display {
+    width: 100%;
+    background-color: rgba(12, 8, 6, 0.7);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    padding: 18px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.score-label {
+    font-size: 12px;
+    color: #a1a1aa;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.score-val {
+    font-size: 40px;
+    font-weight: 900;
+    color: #fbbf24;
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+}
+
+/* HUD Overlay Styles in HTML */
+.hud-container-html {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: none; /* Activated via SceneManager */
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 12;
+    direction: rtl;
+}
+
+.btn-hud {
+    background-color: rgba(12, 8, 6, 0.85);
+    border: 1px solid rgba(217, 119, 6, 0.5);
+    color: #fbbf24;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+}
+
+.btn-hud:hover {
+    background-color: #d97706;
+    color: #ffffff;
+    border-color: #fbbf24;
+}
+
+.hud-status {
+    background-color: rgba(12, 8, 6, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #d4d4d8;
+    padding: 8px 16px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+/* Form Group inside Modals */
+.form-group {
+    width: 100%;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.form-group.row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(45, 27, 15, 0.3);
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(217, 119, 6, 0.15);
+}
+
+.label-arabic {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+.input-arabic {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: rgba(12, 8, 6, 0.8);
+    border: 1.5px solid rgba(217, 119, 6, 0.4);
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.input-arabic:focus {
+    border-color: #fbbf24;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+.inline-btn {
+    width: auto;
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+/* Modal Backdrops */
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(12, 8, 6, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 150;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    pointer-events: auto;
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+.modal-backdrop.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-box {
+    max-width: 460px;
+    animation: scale-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.modal-box.max-wide {
+    max-width: 550px;
+}
+
+/* Handbook / How to play scrolls */
+.handbook-content-scroll {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-left: 8px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+    padding-bottom: 4px;
+}
+
+.handbook-content-scroll p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+/* Custom Animations */
+@keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(245, 158, 11, 0.7); }
+}
+
+@keyframes scale-up {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.animate-spin-slow {
+    animation: spin 16s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Screen visibility triggers */
+#screen-loading.active,
+#screen-menu.active,
+#screen-paused.active,
+#screen-gameover.active {
+    display: flex;
+}
